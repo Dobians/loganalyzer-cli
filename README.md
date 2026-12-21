@@ -19,3 +19,5 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python main.py --help
 ```
+## Презентация
+https://docs.google.com/presentation/d/1ydsRyMVW7eeAJtEnrD0DZU7Dg1r253MX011KQjYDMPM/edit?usp=sharing
