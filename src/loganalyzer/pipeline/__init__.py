@@ -1,2 +1,2 @@
 from .log_pipeline import LogPipeline
-__all__ = ["LogPipeline"]
+__all__ = ['LogPipeline']
