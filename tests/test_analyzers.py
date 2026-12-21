@@ -32,3 +32,9 @@ def test_iter_and_repr():
     analyzer = LogAnalyzer.from_string(TEXT)
     assert list(analyzer)[0].endpoint == '/api/users'
     assert 'LogAnalyzer(entries=2)' == repr(analyzer)
+
+
+def test_from_file_sample():
+    sample_path = Path(__file__).parent.parent / 'data' / 'server.log'
+    analyzer = LogAnalyzer.from_file(str(sample_path))
+    assert len(analyzer) >= 5

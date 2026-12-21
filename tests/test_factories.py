@@ -19,6 +19,10 @@ def test_endpoint_filter_match():
     assert make_endpoint_filter('/api/')(SAMPLE) is True
 
 
+def test_endpoint_filter_no_match():
+    assert make_endpoint_filter('/admin/')(SAMPLE) is False
+
+
 def test_status_filter_range():
     assert make_status_filter(500, 599)(SAMPLE) is True
     assert make_status_filter(200, 299)(SAMPLE) is False
