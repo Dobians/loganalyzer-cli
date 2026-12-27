@@ -72,3 +72,7 @@ git log --graph --oneline --all
 ```
 
 Coverage учитывает `main.py` и весь `src`. Для сравнения режимов benchmark.py запускает отдельные процессы из корня проекта.
+
+## Презентация
+
+[Слайды для защиты (PDF)](Defense.pdf) · [Редактируемая версия (PowerPoint)](Defense.pptx)
