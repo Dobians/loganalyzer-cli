@@ -75,4 +75,4 @@ Coverage учитывает `main.py` и весь `src`. Для сравнени
 
 ## Презентация
 
-[Слайды для защиты (PDF)](Defense.pdf) · [Редактируемая версия (PowerPoint)](Defense.pptx)
+[Слайды для защиты (PDF)](Zhuk_Defense_Graphite.pdf)
