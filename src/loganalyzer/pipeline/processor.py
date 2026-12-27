@@ -23,10 +23,16 @@ class LogPipeline:
     def process(self, records: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Прогоняет список записей через все шаги конвейера."""
         current = list(records)
-        logger.debug("Запуск конвейера: %d шагов, %d записей", len(self._steps), len(current))
+        logger.debug(
+            "Запуск конвейера: %d шагов, %d записей",
+            len(self._steps),
+            len(current),
+        )
         for idx, step in enumerate(self._steps, start=1):
             current = step(current)
-            logger.debug("После шага %d осталось записей: %d", idx, len(current))
+            logger.debug(
+                "После шага %d осталось записей: %d", idx, len(current)
+            )
         return current
 
     def __len__(self) -> int:

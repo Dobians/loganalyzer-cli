@@ -27,7 +27,9 @@ def create_status_filter(status_code: int) -> FilterFunc:
 
     def _filter(records: list[LogRecord]) -> list[LogRecord]:
         result = [r for r in records if r.get("status") == status_code]
-        logger.debug("[status_filter:%d] осталось: %d", status_code, len(result))
+        logger.debug(
+            "[status_filter:%d] осталось: %d", status_code, len(result)
+        )
         return result
 
     return _filter
@@ -38,7 +40,11 @@ def create_path_filter(path_pattern: str) -> FilterFunc:
     pattern = path_pattern.lower()
 
     def _filter(records: list[LogRecord]) -> list[LogRecord]:
-        result = [r for r in records if pattern in r.get("path", "").lower()]
+        result = [
+            r
+            for r in records
+            if pattern in r.get("path", r.get("endpoint", "")).lower()
+        ]
         logger.debug("[path_filter:%s] осталось: %d", pattern, len(result))
         return result
 

@@ -17,3 +17,9 @@ data/*.tmp
 profile.txt
 .DS_Store
 Thumbs.db
+
+.ruff_cache/
+data/*.json
+/output*/
+/output*.json
+/results*.json

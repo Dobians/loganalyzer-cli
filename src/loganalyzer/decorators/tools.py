@@ -13,7 +13,10 @@ def log_calls(func: Callable[..., Any]) -> Callable[..., Any]:
 
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        logger.debug("Вызов %s (args=%s, kwargs=%s)", func.__name__, len(args), kwargs)
+        """Проверяет сценарий er."""
+        logger.debug(
+            "Вызов %s (args=%s, kwargs=%s)", func.__name__, len(args), kwargs
+        )
         result = func(*args, **kwargs)
         logger.debug("Завершён %s", func.__name__)
         return result
@@ -26,6 +29,7 @@ def count_calls(func: Callable[..., Any]) -> Callable[..., Any]:
 
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
+        """Проверяет сценарий er."""
         wrapper.calls += 1  # type: ignore[attr-defined]
         return func(*args, **kwargs)
 
@@ -39,6 +43,7 @@ def cache_result(func: Callable[..., Any]) -> Callable[..., Any]:
 
     @functools.wraps(func)
     def wrapper(*args: Any) -> Any:
+        """Проверяет сценарий er."""
         if args in cache:
             logger.debug("Попадание в кэш для %s", func.__name__)
             return cache[args]
