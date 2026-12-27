@@ -14,7 +14,10 @@ from .factories.filters import (
 )
 from .pipeline.log_pipeline import LogPipeline
 
+__version__ = "1.0.0"
+
 __all__ = [
+    "__version__",
     "create_level_filter",
     "create_path_filter",
     "create_status_filter",

@@ -1,10 +1,5 @@
 """Тесты модуля test_factories."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-
 from loganalyzer import (
     LogEntry,
     make_endpoint_filter,

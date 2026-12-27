@@ -14,7 +14,7 @@
 | Проверяющий | Лабутин И.А. |
 | Репозиторий | https://github.com/Dobians/loganalyzer-cli |
 | Дата подготовки к сдаче | 27.12.2026 |
-| Версия | 5f54ab5 (локальная проверка) |
+| Версия | 1.0.0 |
 
 ## 2. Описание предметной области
 
@@ -46,7 +46,7 @@
 ```text
 loganalyzer-cli/
 ├── main.py, benchmark.py, requirements.txt, LICENSE
-├── README.md, REPORT.md, .gitignore, .coveragerc
+├── README.md, REPORT.md, .gitignore, .coveragerc, pytest.ini
 ├── data/server.log
 ├── examples/demo_usage.sh
 ├── src/loganalyzer/
@@ -101,10 +101,10 @@ LogAnalyzer.from_file читает UTF-8 и передаёт текст в from_
 
 | Показатель | Значение |
 | --- | --- |
-| Всего тестов | 22 |
-| Пройдено | 22 |
+| Всего тестов | 25 |
+| Пройдено | 25 |
 | Провалено | 0 |
-| Покрытие | 86% |
+| Покрытие | 92% |
 
 Учтены main.py и все модули src, включая неиспользуемый в CLI вариант pipeline/processor.py. Тестовые файлы в процент не входят.
 
@@ -118,54 +118,59 @@ python -m pytest tests/ -v
 platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: <repo>
-collecting ... collected 22 items
+configfile: pytest.ini
+collecting ... collected 25 items
 
 tests/test_analyzers.py::test_from_string_len PASSED                     [  4%]
-tests/test_analyzers.py::test_get_stats PASSED                           [  9%]
-tests/test_analyzers.py::test_invalid_line_raises PASSED                 [ 13%]
-tests/test_analyzers.py::test_iter_and_repr PASSED                       [ 18%]
-tests/test_analyzers.py::test_from_file_sample PASSED                    [ 22%]
-tests/test_cli.py::test_process PASSED                                   [ 27%]
-tests/test_cli.py::test_analyze PASSED                                   [ 31%]
-tests/test_cli.py::test_empty PASSED                                     [ 36%]
-tests/test_cli.py::test_logging PASSED                                   [ 40%]
-tests/test_cli.py::test_missing PASSED                                   [ 45%]
-tests/test_cli.py::test_bad_input PASSED                                 [ 50%]
-tests/test_cli.py::test_mode PASSED                                      [ 54%]
-tests/test_cli.py::test_write PASSED                                     [ 59%]
-tests/test_cli.py::test_period PASSED                                    [ 63%]
-tests/test_factories.py::test_level_filter_match PASSED                  [ 68%]
-tests/test_factories.py::test_level_filter_no_match PASSED               [ 72%]
-tests/test_factories.py::test_endpoint_filter_match PASSED               [ 77%]
-tests/test_factories.py::test_endpoint_filter_no_match PASSED            [ 81%]
-tests/test_factories.py::test_status_filter_range PASSED                 [ 86%]
-tests/test_pipeline.py::test_pipeline_empty PASSED                       [ 90%]
-tests/test_pipeline.py::test_pipeline_single_filter PASSED               [ 95%]
-tests/test_pipeline.py::test_pipeline_chained_filters PASSED             [100%]
+tests/test_analyzers.py::test_get_stats PASSED                           [  8%]
+tests/test_analyzers.py::test_invalid_line_raises PASSED                 [ 12%]
+tests/test_analyzers.py::test_iter_and_repr PASSED                       [ 16%]
+tests/test_analyzers.py::test_from_file_sample PASSED                    [ 20%]
+tests/test_cli.py::test_process PASSED                                   [ 24%]
+tests/test_cli.py::test_analyze PASSED                                   [ 28%]
+tests/test_cli.py::test_empty PASSED                                     [ 32%]
+tests/test_cli.py::test_logging PASSED                                   [ 36%]
+tests/test_cli.py::test_missing PASSED                                   [ 40%]
+tests/test_cli.py::test_bad_input PASSED                                 [ 44%]
+tests/test_cli.py::test_mode PASSED                                      [ 48%]
+tests/test_cli.py::test_write PASSED                                     [ 52%]
+tests/test_cli.py::test_period PASSED                                    [ 56%]
+tests/test_factories.py::test_level_filter_match PASSED                  [ 60%]
+tests/test_factories.py::test_level_filter_no_match PASSED               [ 64%]
+tests/test_factories.py::test_endpoint_filter_match PASSED               [ 68%]
+tests/test_factories.py::test_endpoint_filter_no_match PASSED            [ 72%]
+tests/test_factories.py::test_status_filter_range PASSED                 [ 76%]
+tests/test_pipeline.py::test_pipeline_empty PASSED                       [ 80%]
+tests/test_pipeline.py::test_pipeline_single_filter PASSED               [ 84%]
+tests/test_pipeline.py::test_pipeline_chained_filters PASSED             [ 88%]
+tests/test_pipeline.py::test_processor_copy PASSED                       [ 92%]
+tests/test_pipeline.py::test_processor_order PASSED                      [ 96%]
+tests/test_pipeline.py::test_processor_empty PASSED                      [100%]
 
-============================= 22 passed in 0.13s ==============================
+============================= 25 passed in 0.09s ==============================
 ```
 
 ### 4.3. Отчёт о покрытии кода
 
 ```text
-coverage run -m pytest tests/
-coverage report -m
+python -m coverage run -m pytest tests/
 ============================= test session starts =============================
 platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
 rootdir: <repo>
-collected 22 items
+configfile: pytest.ini
+collected 25 items
 
-tests\test_analyzers.py .....                                            [ 22%]
-tests\test_cli.py .........                                              [ 63%]
-tests\test_factories.py .....                                            [ 86%]
-tests\test_pipeline.py ...                                               [100%]
+tests\test_analyzers.py .....                                            [ 20%]
+tests\test_cli.py .........                                              [ 56%]
+tests\test_factories.py .....                                            [ 76%]
+tests\test_pipeline.py ......                                            [100%]
 
-============================= 22 passed in 0.26s ==============================
+============================= 25 passed in 0.17s ==============================
+python -m coverage report -m
 Name                                            Stmts   Miss  Cover   Missing
 -----------------------------------------------------------------------------
 main.py                                            59      5    92%   51-53, 83, 95
-src\loganalyzer\__init__.py                         5      0   100%
+src\loganalyzer\__init__.py                         6      0   100%
 src\loganalyzer\analyzers\__init__.py               2      0   100%
 src\loganalyzer\analyzers\log_analyzer.py          74      1    99%   93
 src\loganalyzer\decorators\__init__.py              2      0   100%
@@ -177,9 +182,9 @@ src\loganalyzer\factories\filters.py               33      0   100%
 src\loganalyzer\logger.py                          16      0   100%
 src\loganalyzer\pipeline\__init__.py                2      0   100%
 src\loganalyzer\pipeline\log_pipeline.py           11      0   100%
-src\loganalyzer\pipeline\processor.py              20     20     0%   3-39
+src\loganalyzer\pipeline\processor.py              20      0   100%
 -----------------------------------------------------------------------------
-TOTAL                                             291     42    86%
+TOTAL                                             292     22    92%
 ```
 
 ### 4.4. Что покрывают тесты
@@ -188,7 +193,7 @@ TOTAL                                             291     42    86%
 | --- | --- | --- |
 | Анализатор | 5 | Оба конструктора, разбор, статистика, исключение и итерация |
 | Фабрики | 5 | Уровень, префикс, границы статусов |
-| Конвейер | 3 | Без условий, один и два фильтра |
+| Конвейер | 6 | Фильтры объектов, копирование списка словарей, порядок шагов и пустой ввод |
 | CLI и период | 9 | Коды 0–3, пустой ввод без деления на ноль, отсутствующий файл, ошибка парсинга, запись, логирование, период |
 
 ## 5. Результаты профилирования
